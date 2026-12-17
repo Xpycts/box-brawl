@@ -1,0 +1,11 @@
+# Нормализация переносов: в репозитории везде LF,
+# shell-скрипты на сервере обязаны быть LF.
+* text=auto
+*.sh text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=crlf

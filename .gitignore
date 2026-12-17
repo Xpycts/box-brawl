@@ -1,0 +1,11 @@
+# ОС/редакторы
+.DS_Store
+Thumbs.db
+*.log
+
+# локальные артефакты
+tests/artifacts/
+node_modules/
+
+# секреты окружения (шаблон .env.example в репо остаётся)
+deploy/.env

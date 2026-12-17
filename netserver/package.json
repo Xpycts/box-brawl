@@ -1,0 +1,13 @@
+{
+  "name": "box-brawl-netserver",
+  "private": true,
+  "type": "module",
+  "description": "BOX BRAWL: авторитетный WebSocket-сервер боя",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BOX BRAWL — low-poly файтинг</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<!--
+  three.js подключается через import map — локальный вендоренный файл (r170),
+  игра работает полностью офлайн.
+-->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="side left">
+      <div class="fname" id="name1">AZUR</div>
+      <div class="bar hp"><div class="ghost" id="hpd1"></div><div class="fill" id="hp1"></div></div>
+      <div class="bar meter"><div class="fill" id="mp1"></div></div>
+      <div class="rounds" id="rounds1"></div>
+    </div>
+    <div id="center">
+      <div id="timer">99</div>
+      <div id="announce"></div>
+      <div id="combo"></div>
+    </div>
+    <div class="side right">
+      <div class="fname" id="name2">RUBY</div>
+      <div class="bar hp"><div class="ghost" id="hpd2"></div><div class="fill" id="hp2"></div></div>
+      <div class="bar meter"><div class="fill" id="mp2"></div></div>
+      <div class="rounds" id="rounds2"></div>
+    </div>
+  </div>
+  <div id="help" hidden>
+    <b>Управление</b><br>
+    P1: A/D — ходьба, W — прыжок, S — блок,<br>
+    &nbsp;&nbsp;&nbsp;J — лёгкий, K — средний, L — супер (50 метра)<br>
+    P2: ←/→ — ходьба, ↑ — прыжок, ↓ — блок,<br>
+    &nbsp;&nbsp;&nbsp;Numpad 1/2/3 (или ,/./&) — атаки<br>
+    Дабл-тап вперёд/назад — дэш<br><br>
+    M — P2: ИИ/человек &nbsp; H — помощь &nbsp; R — рестарт матча<br>
+    Комбо: лёгкий отменяется в средним, средний — в супер (только по попаданию/блоку)
+  </div>
+</div>
+
+<div id="errbox" hidden></div>
+
+<script>
+// Оверлей ошибок — чтобы видеть проблемы без консоли разработчика
+(function () {
+  var box = document.getElementById('errbox');
+  function show(msg) {
+    box.hidden = false;
+    box.textContent += msg + '\n';
+    box.scrollTop = box.scrollHeight;
+  }
+  window.addEventListener('error', function (e) {
+    show((e.message || e.type) + (e.filename ? ' @ ' + e.filename.replace(location.origin, '') + ':' + e.lineno : ''));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    show('Promise: ' + ((e.reason && (e.reason.message || e.reason.stack)) || e.reason));
+  });
+})();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
