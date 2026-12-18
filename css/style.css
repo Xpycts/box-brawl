@@ -104,6 +104,17 @@ html, body {
 }
 #help b { color: #ffd23e; }
 
+#footbar {
+  position: absolute; bottom: 14px; left: 0; right: 0;
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  font-size: 12px; color: #8a90b8; pointer-events: none;
+  text-shadow: 0 1px 3px #000;
+}
+#footbar .sep { color: #555a7a; }
+#footbar a { color: #7fb2ff; pointer-events: auto; text-decoration: none; font-weight: 600; }
+#footbar a:hover { text-decoration: underline; }
+#pingbox { color: #7fdcff; }
+
 #errbox {
   position: fixed; right: 8px; bottom: 8px; z-index: 99;
   max-width: 46vw; max-height: 30vh; overflow: auto;

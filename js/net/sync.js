@@ -27,6 +27,7 @@ export class SyncSession {
 
     this.buffer = [];          // [{ at, snap }]
     this.lastSnap = null;
+    this.pingMs = null;
 
     this.onWelcome = null;     // ({ you, peerName })
     this.onEvents = null;      // (events[]) — hit/block/ko/announce
@@ -53,6 +54,10 @@ export class SyncSession {
     if (this.active) this.transport.send({ t: 'rematch' });
   }
 
+  sendPing() {
+    if (this.active) this.transport.send({ t: 'ping', ts: performance.now() });
+  }
+
   _onMessage(msg) {
     if (!msg) return;
     if (msg.t === 'welcome') {
@@ -67,6 +72,8 @@ export class SyncSession {
       if (this.onOpponentLeft) this.onOpponentLeft();
     } else if (msg.t === 'queued') {
       if (this.onQueued) this.onQueued(msg);
+    } else if (msg.t === 'pong') {
+      this.pingMs = performance.now() - msg.ts;
     }
   }
 

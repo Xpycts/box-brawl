@@ -13,6 +13,8 @@ export class HUD {
       announce: document.getElementById('announce'),
       combo: document.getElementById('combo'),
       help: document.getElementById('help'),
+      ping: document.getElementById('ping'),
+      pingbox: document.getElementById('pingbox'),
     };
     this.el.meterBar[0] = this.el.meter[0].parentElement;
     this.el.meterBar[1] = this.el.meter[1].parentElement;
@@ -76,6 +78,11 @@ export class HUD {
   }
 
   toggleHelp() { this.el.help.hidden = !this.el.help.hidden; }
+
+  setPing(ms) {
+    if (this.el.pingbox) this.el.pingbox.hidden = false;
+    if (this.el.ping) this.el.ping.textContent = String(ms);
+  }
 
   // Вызывается каждый кадр: "призрак" полоски здоровья плавно догоняет текущую
   update(dt, hp) {

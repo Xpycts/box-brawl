@@ -76,6 +76,10 @@ wss.on('connection', (ws) => {
         player.name = sanitizeName(msg.name);
         return;
       }
+      if (msg.t === 'ping') { // пинг работает и в очереди, и в бою
+        ws.send(JSON.stringify({ t: 'pong', ts: msg.ts }));
+        return;
+      }
       if (!player.room) return;
       if (msg.t === 'input') {
         player.room.match.setInput(player.idx, sanitizeActions(msg.actions));

@@ -29,6 +29,13 @@ const transport = createTransport({ serverUrl });
 const sync = new SyncSession(transport, net ? 'guest' : 'offline');
 transport.connect().catch(() => { if (net) console.warn('network transport not connected'); });
 
+if (net) {
+  setInterval(() => sync.sendPing(), 2000);
+  setInterval(() => { if (sync.pingMs != null) hud.setPing(Math.round(sync.pingMs)); }, 1000);
+  const nl = document.getElementById('netlink');
+  if (nl) nl.hidden = true; // в сетевом режиме ссылка не нужна
+}
+
 // ---------- бойцы ----------
 function makeFighter(name, paletteKey, x, facing, inputSource) {
   const visual = buildFighter(paletteKey);
