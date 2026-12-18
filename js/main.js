@@ -33,7 +33,11 @@ if (net) {
   setInterval(() => sync.sendPing(), 2000);
   setInterval(() => { if (sync.pingMs != null) hud.setPing(Math.round(sync.pingMs)); }, 1000);
   const nl = document.getElementById('netlink');
-  if (nl) nl.hidden = true; // в сетевом режиме ссылка не нужна
+  if (nl) {
+    nl.textContent = 'Обычный режим';
+    nl.href = '/';
+    nl.title = 'Выйти из сетевого режима — играть против бота';
+  }
 }
 
 // ---------- бойцы ----------
